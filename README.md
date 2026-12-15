@@ -6,7 +6,7 @@ Aplicación web de **un solo archivo HTML** para llevar el hilo de las reuniones
 - Sin dependencias: HTML, CSS y JavaScript puros dentro del propio archivo.
 - Los datos se quedan en tu navegador (`localStorage`) y se pueden vincular a un archivo JSON en disco, exportar e importar.
 
-Versión actual: **11.2** (se muestra en la cabecera de la aplicación y al final de la pestaña «Ayuda»). Consulta el [CHANGELOG](CHANGELOG.md).
+Versión actual: **11.3** (se muestra en la cabecera de la aplicación y al final de la pestaña «Ayuda»). Consulta el [CHANGELOG](CHANGELOG.md).
 
 ## Cómo usarla
 
@@ -50,7 +50,7 @@ LICENSE                      Licencia MIT
 1. Edita `seguimiento_reuniones.html`.
 2. Sube el número en tres sitios: la constante `APP_VERSION`, el `<title>` y la cabecera de este README.
 3. Añade una entrada en `CHANGELOG.md`.
-4. Haz commit y, si quieres, crea una etiqueta (`git tag v11.2`).
+4. Haz commit y, si quieres, crea una etiqueta (`git tag v11.3`).
 
 ## Licencia
 

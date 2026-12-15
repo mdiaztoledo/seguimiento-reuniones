@@ -1,5 +1,8 @@
 # Historial de versiones
 
+## 11.3
+- Radar: nueva casilla «Avisar al abrir de los pasos vencidos o próximos a vencer». Se guarda en el navegador y decide si al arrancar se muestra el aviso de pasos vencidos y de los próximos 7 días.
+
 ## 11.2
 - Icono de la aplicación (favicon) para la pestaña del navegador y los favoritos: una hoja con notas de reunión.
 

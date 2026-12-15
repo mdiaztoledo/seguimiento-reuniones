@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seguimiento de reuniones · v11.2</title>
+<title>Seguimiento de reuniones · v11.3</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b5bd6'/%3E%3Cpath d='M17 11h22l10 10v32a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z' fill='%23fff'/%3E%3Cpath d='M39 11v10h10z' fill='%23c9c9f3'/%3E%3Crect x='21' y='27' width='14' height='3.5' rx='1.7' fill='%235b5bd6'/%3E%3Crect x='21' y='35' width='22' height='3.5' rx='1.7' fill='%23b9bcd0'/%3E%3Cpath d='M21 47l4.2 4.2L34 42.5' fill='none' stroke='%235b5bd6' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#5b5bd6">
 <style>
@@ -1097,7 +1097,7 @@ html[data-look=petroleo][data-size=lg] main#view .list-col{--fs-2xs:11.5px; --fs
    1. UTILIDADES
    ===================================================================== */
 const KEY2 = 'seguimientoReuniones.v2', KEY1 = 'seguimientoReuniones.v1', THEME_KEY = 'seguimientoReuniones.theme', LOOK_KEY = 'seguimientoReuniones.look', UI_KEY = 'seguimientoReuniones.ui';
-const APP_VERSION = '11.2';   // versión de la aplicación: se muestra en la cabecera y en la Ayuda (mantener igual que el título del HTML y CHANGELOG.md)
+const APP_VERSION = '11.3';   // versión de la aplicación: se muestra en la cabecera y en la Ayuda (mantener igual que el título del HTML y CHANGELOG.md)
 const SCHEMA = 2, DEF_WS = 'w_default';
 const FSA = typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function';
 const FILE_TYPES = [{ description: 'Datos de seguimiento (JSON)', accept: { 'application/json': ['.json'] } }];
@@ -1110,7 +1110,7 @@ const ui = {
   view: 'temas', sel: null, filter: 'activos', q: '', stF: '', catF: '', menu: false, lookMenu: false, look: 'intenso', notesMode: {}, showDetail: false, dragId: null,
   rStatus: 'open', rOwner: '', rDue: 'all', rQ: '', rAll: false,
   openSess: '', hTopic: '', hSession: '', hType: '', hDesc: true, hQ: '',
-  aMode: 'reunion', aSession: '', aArch: false, aEdit: false, aOut: 'acta', aRange: '30', theme: 'light', bannerOff: false, pendOpen: true,
+  aMode: 'reunion', aSession: '', aArch: false, aEdit: false, aOut: 'acta', aRange: '30', theme: 'light', bannerOff: false, bannerPref: true, pendOpen: true,
   collapsed: { agr: false, step: false, notes: false }, size: 'md', listMin: false  // preferencias de vista: se guardan en UI_KEY, no en los datos
 };
 
@@ -2262,9 +2262,10 @@ function loadUiPrefs() {
       if (p.collapsed && typeof p.collapsed === 'object') Object.keys(BLK).forEach(k => { ui.collapsed[k] = p.collapsed[k] === true; });
       if (p.size === 'lg' || p.size === 'md') ui.size = p.size;
       ui.listMin = p.listMin === true;
+      ui.bannerPref = p.bannerPref !== false;
     } } catch (e) { /* preferencias corruptas: se ignoran */ }
 }
-function saveUiPrefs() { try { localStorage.setItem(UI_KEY, JSON.stringify({ collapsed: ui.collapsed, size: ui.size, listMin: ui.listMin })); } catch (e) { /* ignora */ } }
+function saveUiPrefs() { try { localStorage.setItem(UI_KEY, JSON.stringify({ collapsed: ui.collapsed, size: ui.size, listMin: ui.listMin, bannerPref: ui.bannerPref })); } catch (e) { /* ignora */ } }
 function setSize(s) { ui.size = s; document.documentElement.setAttribute('data-size', s); saveUiPrefs(); }
 
 function notesBlockHtml(t) {
@@ -2357,7 +2358,8 @@ function renderRadar(m) {
     '<select class="sel" id="rOwner" aria-label="Responsable"><option value="">Todos los responsables</option><option value="__none"' + (ui.rOwner === '__none' ? ' selected' : '') + '>(Sin responsable)</option>' + own.map(o => '<option value="' + esc(o) + '"' + (o === ui.rOwner ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>' +
     '<select class="sel" id="rDue" aria-label="Vencimiento"><option value="all"' + (ui.rDue === 'all' ? ' selected' : '') + '>Cualquier vencimiento</option><option value="vencidos"' + (ui.rDue === 'vencidos' ? ' selected' : '') + '>Vencidos</option><option value="semana"' + (ui.rDue === 'semana' ? ' selected' : '') + '>Esta semana</option><option value="sinfecha"' + (ui.rDue === 'sinfecha' ? ' selected' : '') + '>Sin fecha</option></select>' +
     '<span class="sp"></span><button type="button" class="btn" data-act="export-ics" title="Descarga un archivo .ics con las fechas límite de los pasos abiertos (importación puntual, sin sincronizar)">' + ic('download') + ' Exportar a calendario (.ics)</button>' +
-    '<label class="small muted" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="rAll"' + (all ? ' checked' : '') + '> Mostrar de todos los espacios</label></div>';
+    '<label class="small muted" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="rAll"' + (all ? ' checked' : '') + '> Mostrar de todos los espacios</label>' +
+    '<label class="small muted" style="display:flex;gap:6px;align-items:center;cursor:pointer" title="Se guarda en este navegador. Muestra u oculta el aviso de pasos vencidos y de los próximos 7 días al abrir la aplicación."><input type="checkbox" id="rBanner"' + (ui.bannerPref ? ' checked' : '') + '> Avisar al abrir de los pasos vencidos o próximos a vencer</label></div>';
   if (!items.length) h += '<div class="empty"><h3>Nada que mostrar</h3><p>No hay pasos que coincidan con los filtros actuales.</p></div>';
   else {
     h += '<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Tema</th><th style="min-width:260px">Paso</th><th>Responsable</th><th>Fecha límite</th><th>Estado</th></tr></thead><tbody>';
@@ -2657,7 +2659,7 @@ function renderAyuda(m) {
     ['radar', 'Radar', '<p>El <strong>Radar</strong> reúne en una sola tabla <strong>todos los siguientes pasos</strong> de todos los temas del espacio, para saber de un vistazo qué hay que hacer, quién y para cuándo.</p>' +
       '<ul><li>Arriba tienes contadores: abiertos, vencidos, que vencen esta semana y sin fecha. Al pulsarlos filtras la tabla.</li>' +
       '<li>Puedes filtrar por estado, responsable y vencimiento, y buscar por texto.</li>' +
-      '<li>Si hay pasos vencidos, la pestaña muestra un círculo rojo con su número y aparece un aviso bajo la cabecera.</li>' +
+      '<li>Si hay pasos vencidos, la pestaña muestra un círculo rojo con su número y aparece un aviso bajo la cabecera. Puedes activarlo o desactivarlo en el Radar con la casilla «Avisar al abrir…»; la elección se guarda en este navegador.</li>' +
       '<li><strong>Exportar a calendario (.ics)</strong> descarga las fechas límite de los pasos abiertos para importarlas una vez en Outlook, Google Calendar, etc. (no se sincronizan después).</li></ul>'],
     ['historico', 'Histórico', '<p>El <strong>Histórico</strong> es el diario de todo lo que ha pasado en el espacio: qué se añadió, cambió o eliminó, cuándo y en qué reunión. Se escribe solo; no hay que hacer nada.</p>' +
       '<ul><li>Puedes filtrar por texto, tema, reunión y tipo de evento, y ordenar por fecha.</li>' +
@@ -2898,7 +2900,7 @@ function renderBanner() {
     }
     bn.innerHTML = h + '</div>'; return;
   }
-  if (ui.bannerOff || (!od.length && !soon.length)) { bn.innerHTML = ''; return; }
+  if (!ui.bannerPref || ui.bannerOff || (!od.length && !soon.length)) { bn.innerHTML = ''; return; }
   const parts = []; if (od.length) parts.push('<strong>' + od.length + '</strong> paso' + (od.length === 1 ? ' vencido' : 's vencidos')); if (soon.length) parts.push('<strong>' + soon.length + '</strong> que vence' + (soon.length === 1 ? '' : 'n') + ' en los próximos 7 días');
   bn.innerHTML = '<div class="bn alert' + (od.length ? ' bad' : '') + '" role="status">' + ic('alert') + '<span>' + parts.join(' y ') + '</span><span class="sp"></span>' +
     '<button type="button" class="btn sm" data-act="banner-go" data-due="' + (od.length ? 'vencidos' : 'semana') + '">Ver en el Radar</button>' +
@@ -3057,6 +3059,7 @@ document.addEventListener('change', ev => {
   if (id === 'rStatus') { ui.rStatus = el.value; return render(); }
   if (id === 'rOwner') { ui.rOwner = el.value; return render(); }
   if (id === 'rDue') { ui.rDue = el.value; return render(); }
+  if (id === 'rBanner') { ui.bannerPref = el.checked; if (el.checked) ui.bannerOff = false; saveUiPrefs(); return renderBanner(); }
   if (id === 'rAll') { ui.rAll = el.checked; ui.rOwner = ''; return render(); }
   if (id === 'hTopic') { ui.hTopic = el.value; ui.hLimit = 0; return render(); }
   if (id === 'hSession') { ui.hSession = el.value; ui.hLimit = 0; return render(); }

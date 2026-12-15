@@ -55,3 +55,5 @@ LICENSE                      Licencia MIT
 ## Licencia
 
 [MIT](LICENSE): puedes usar, copiar, modificar y redistribuir la aplicación conservando el aviso de copyright.
+
+La tipografía IBM Plex (Sans, pesos 300, 400 y 600) va incrustada en el HTML y se distribuye bajo la SIL Open Font License 1.1; su texto y aviso están en [FUENTES-LICENCIA.txt](FUENTES-LICENCIA.txt).

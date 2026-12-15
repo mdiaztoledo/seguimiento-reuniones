@@ -1,5 +1,8 @@
 # Historial de versiones
 
+## 11.2
+- Icono de la aplicación (favicon) para la pestaña del navegador y los favoritos: una hoja con notas de reunión.
+
 ## 11.1
 - La versión de la aplicación se muestra en la cabecera y en la pestaña «Ayuda».
 - El archivo descargable pasa a llamarse siempre `seguimiento_reuniones.html`.

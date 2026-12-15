@@ -41,6 +41,7 @@ Además: varios espacios (una serie de reuniones por espacio), modo presentació
 seguimiento_reuniones.html   La aplicación (el único archivo que necesitas)
 README.md                    Este documento
 CHANGELOG.md                 Historial de versiones
+LICENSE                      Licencia MIT
 .gitignore / .gitattributes  Configuración de Git
 ```
 
@@ -53,4 +54,4 @@ CHANGELOG.md                 Historial de versiones
 
 ## Licencia
 
-Sin licencia definida todavía: por defecto, todos los derechos reservados. Añade un archivo `LICENSE` si quieres permitir su reutilización.
+[MIT](LICENSE): puedes usar, copiar, modificar y redistribuir la aplicación conservando el aviso de copyright.
